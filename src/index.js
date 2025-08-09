@@ -1,8 +1,17 @@
 import { generateMessage } from "./generator.js";
 
-// Optional: allow "node src/index.js 5" to print 5 messages
 const count = Number(process.argv[2]) || 1;
 
+let lastMessage = "";
+
 for (let i = 0; i < count; i++) {
-  console.log("• " + generateMessage());
+  let message = generateMessage();
+
+  // Keep generating until it's different from the last one
+  while (message === lastMessage) {
+    message = generateMessage();
+  }
+
+  console.log("• " + message);
+  lastMessage = message;
 }
